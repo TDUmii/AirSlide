@@ -1,9 +1,9 @@
-# AirSlide Rust 0.2.0 • Windows x64
+# AirSlide Rust 0.2.1 • Windows x64
 
 Giải nén toàn bộ rồi mở airslide.exe. Giữ libmediapipe.dll cùng thư mục. Không cần cài Python, Qt hay OpenCV.
 
 1. Bấm **Mở camera** và chờ hình hiện. Nếu cần đổi camera, tắt camera trước rồi bấm Camera để chọn số 1–4.
-2. Xòe ít nhất ba ngón ngoài ngón cái, hướng lòng bàn tay về webcam. Chờ dấu xanh, vuốt ngang khoảng 1/5 chiều rộng hình trong 0,3–0,6 giây. Hạ tay trước khi đưa về. Mỗi lượt có 1 giây nghỉ.
+2. Xòe ít nhất ba ngón ngoài ngón cái, hướng lòng bàn tay về webcam. Chờ dấu xanh, vuốt ngang khoảng 1/5 chiều rộng hình trong 0,3–0,6 giây. Hạ tay trước khi đưa về. Giữ tay mở thì chờ 0,9 giây. Hạ hoặc khép tay để bắt đầu lượt mới sớm hơn.
 3. Xem phản hồi Thử. Vuốt trái theo hình gương để tiến, vuốt phải để lùi. Bấm Đảo hướng nếu cần. Độ nhạy Cao nhận quãng vuốt ngắn hơn.
 4. Thu nhỏ AirSlide, vào chế độ trình chiếu PowerPoint hoặc Canva rồi bấm **F8**. Cửa sổ đang ở trước sẽ nhận phím mũi tên. Chỉ bật trong cửa sổ trình chiếu. Không chuyển tab trong cùng cửa sổ khi đang bật.
 5. Bấm F8 lần nữa để dừng gửi phím. Nếu chuyển cửa sổ, app sẽ tự ngắt khi phát hiện thay đổi. Quay lại slide và bấm F8 để bật lại. F8 vẫn để webcam hoạt động. Bấm **Tắt camera** hoặc đóng AirSlide để giải phóng webcam.

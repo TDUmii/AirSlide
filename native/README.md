@@ -1,6 +1,6 @@
 # AirSlide Rust for Windows x64
 
-[Hướng dẫn tiếng Việt](README.vi.md) · [Portable preview](https://github.com/TDUmii/AirSlide/releases/tag/rust-v0.2.0)
+[Hướng dẫn tiếng Việt](README.vi.md) · [Portable preview](https://github.com/TDUmii/AirSlide/releases/tag/rust-v0.2.1)
 
 ![AirSlide idle window](preview.png)
 
@@ -19,3 +19,7 @@ Running the packaged executable with `--probe` reads 100 camera frames through t
 ## Scope of testing
 
 One USB camera at 640×480, an open-hand image translated in both directions, and a separate Windows key receiver were tested. The image sequence is synthetic and cannot measure real-world recognition accuracy. An uninterrupted live presentation with a human presenter remains unverified.
+
+## 0.2.1 response checks
+
+At an assumed 33 ms camera cadence with an already tracked palm, 0.2.0 sampled every other frame. 0.2.1 can sample every frame in normal mode. After a 792 ms hold, a horizontal move at 0.65 frame widths/s over 23% of the frame triggered at 264 ms vs 165 ms. A shorter 11% move and a 14% move with a missing observation at 132 ms triggered only on 0.2.1. Neither version triggered on a slow drift at 0.2 widths/s. These are simulated decision times, excluding camera, inference and slide rendering. Tracking at higher cadence may increase CPU usage while a hand is visible.

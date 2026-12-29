@@ -1,6 +1,6 @@
 # AirSlide
 
-> **Windows x64 · Rust preview** — [Tải bản portable](https://github.com/TDUmii/AirSlide/releases/tag/rust-v0.2.0) · [Cách sử dụng](native/README.vi.md) · [Build and verification](native/README.md). The original Python application is documented below.
+> **Windows x64 · Rust preview** — [Tải bản portable](https://github.com/TDUmii/AirSlide/releases/tag/rust-v0.2.1) · [Cách sử dụng](native/README.vi.md) · [Build and verification](native/README.md). The original Python application is documented below.
 
 ## Python edition
 

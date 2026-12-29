@@ -58,6 +58,7 @@ fn worker(window: usize, index: usize, probe: bool) -> Result<(), String> {
     let m = model::Model::new()?;
     let start = Instant::now();
     let mut next = 0;
+    let mut track_until = 0;
     let mut preview_at = 0;
     let mut epoch = 0;
     let mut swipe = swipe::Swipe::default();
@@ -78,7 +79,7 @@ fn worker(window: usize, index: usize, probe: bool) -> Result<(), String> {
         if t < next {
             return true;
         }
-        next = t + if eco { 95 } else { 60 };
+
         let begin = Instant::now();
         let point = match m.run(rgb, w as _, h as _, t) {
             Ok(v) => v,
@@ -86,6 +87,15 @@ fn worker(window: usize, index: usize, probe: bool) -> Result<(), String> {
                 error = Err(e);
                 return false;
             }
+        };
+        if point.is_some() {
+            track_until = t + 320;
+        }
+        next = t + match (eco, t < track_until) {
+            (false, true) => 28,
+            (false, false) => 60,
+            (true, true) => 58,
+            (true, false) => 95,
         };
         micros += begin.elapsed().as_micros();
         total += 1;
@@ -120,7 +130,7 @@ fn worker(window: usize, index: usize, probe: bool) -> Result<(), String> {
             epoch = s.epoch
         }
         let action =
-            swipe.feed(t, point, [0.12, 0.085, 0.17][s.sense]) * if s.reverse { -1 } else { 1 };
+            swipe.feed(t, point, swipe::SENSITIVITY[s.sense]) * if s.reverse { -1 } else { 1 };
         if action != 0 {
             let label = if action > 0 { "Tiến →" } else { "← Lùi" };
             s.event = if s.target == 0 {
@@ -194,7 +204,7 @@ mod integration {
         for (i, b) in frames.chunks_exact(640 * 480 * 3).enumerate() {
             let t = i as i64 * 90;
             let p = m.run(b, 640, 480, t).unwrap();
-            let a = s.feed(t, p, 0.12);
+            let a = s.feed(t, p, swipe::SENSITIVITY[0]);
             if a != 0 {
                 actions.push(a)
             }

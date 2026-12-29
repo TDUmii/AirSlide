@@ -60,7 +60,7 @@ unsafe fn paint(dst: HDC) {
     rect(dc, 0, 0, 740, 492, BG);
     let s = APP.lock().unwrap();
     label(dc, 22, 14, 29, INK, "AirSlide");
-    label(dc, 148, 24, 14, MINT, "RUST   /   0.2");
+    label(dc, 148, 24, 14, MINT, "RUST   /   0.2.1");
     label(
         dc,
         488,

@@ -11,7 +11,7 @@ try {
         Invoke-WebRequest $url -OutFile "target/$name"
     }
     if ((Get-FileHash "target/$name").Hash -ne $hash) {throw 'Unexpected MediaPipe wheel'}
-    $out='target/AirSlide-Rust-0.2.0-win64'
+    $out='target/AirSlide-Rust-0.2.1-win64'
     New-Item -ItemType Directory -Force $out | Out-Null
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $zip=[IO.Compression.ZipFile]::OpenRead((Resolve-Path "target/$name").Path)
