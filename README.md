@@ -1,5 +1,9 @@
 # AirSlide
 
+> **Windows x64 · Rust preview** — [Tải bản portable](https://github.com/TDUmii/AirSlide/releases/tag/rust-v0.2.0) · [Cách sử dụng](native/README.vi.md) · [Build and verification](native/README.md). The original Python application is documented below.
+
+## Python edition
+
 **AI Gesture Presentation Controller** is a local Windows desktop application that uses a webcam and MediaPipe's pretrained Hand Landmarker to move through presentation slides with deliberate open-palm swipes.
 
 AirSlide sends only the configured `Right Arrow` and `Left Arrow` keys. It does not open, modify, or connect directly to presentation files. It uses no cloud AI service, account, database, telemetry, or paid API.
